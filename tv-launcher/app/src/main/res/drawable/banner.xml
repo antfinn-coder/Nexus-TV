@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="90dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#FF0B1230" android:pathData="M0,0h320v180H0z" />
+    <!-- Huruf N, T, V digambar sebagai bentuk karena vector drawable tidak mendukung teks. -->
+    <path android:fillColor="#FF7CC4FF" android:pathData="M52,122V58h14l34,41V58h14v64h-14L66,81v41z" />
+    <path android:fillColor="#FFF2F5FF" android:pathData="M148,58h52v13h-19v51h-14V71h-19z" />
+    <path android:fillColor="#FFF2F5FF" android:pathData="M208,58h15l15,46l15,-46h15l-23,64h-14z" />
+</vector>

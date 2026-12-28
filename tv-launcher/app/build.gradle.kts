@@ -1,0 +1,58 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
+}
+
+val keystorePath: String? = System.getenv("KEYSTORE_PATH")
+
+android {
+    namespace = "org.nexustv.launcher"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "org.nexustv.launcher"
+        minSdk = 23
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Tanpa keystore, APK release tetap dibangun tetapi belum ditandatangani.
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+
+    buildFeatures { compose = true }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+kotlin { jvmToolchain(17) }
+
+dependencies {
+    implementation(project(":tv-launcher:launcher"))
+    implementation(project(":tv-launcher:settings"))
+    implementation(project(":tv-launcher:ui"))
+    implementation(libs.activity.compose)
+    implementation(libs.lifecycle.compose)
+}
