@@ -21,18 +21,23 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v5
       - name: Unit test
-        run: bash ./gradlew :shared:models:test
+        run: bash ./gradlew :shared:models:test :shared:networking:test
       - name: Lint
-        run: bash ./gradlew :tv-launcher:app:lintDebug
+        run: bash ./gradlew :tv-launcher:app:lintDebug :mobile-remote:app:lintDebug
       - name: Build APK
-        run: bash ./gradlew :tv-launcher:app:assembleDebug :tv-launcher:app:assembleRelease
+        run: bash ./gradlew :tv-launcher:app:assembleDebug :tv-launcher:app:assembleRelease :mobile-remote:app:assembleDebug :mobile-remote:app:assembleRelease
       - uses: actions/upload-artifact@v6
         with:
           name: nexus-tv-debug-apk
           path: tv-launcher/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
+        with:
+          name: nexus-remote-debug-apk
+          path: mobile-remote/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: lint-report
-          path: tv-launcher/app/build/reports/lint-results-debug.html
+          path: "*/app/build/reports/lint-results-debug.html"
