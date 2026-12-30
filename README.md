@@ -2,7 +2,7 @@
 
 Launcher open-source untuk Android TV dan Google TV. Tanpa iklan, tanpa langganan, tanpa pelacakan.
 
-> **Status: Phase 1 (TV Launcher).** Belum pernah diuji di perangkat TV. Aplikasi remote HP, pemindai jaringan, dan pemasang APK belum ada.
+> **Status: Phase 1 (TV Launcher) dan bagian pertama Phase 2 (remote HP).** Belum diuji di perangkat. Pemindai jaringan dan pemasang APK belum ada.
 
 ## Yang sudah ada di kode Phase 1
 
@@ -10,6 +10,20 @@ Launcher open-source untuk Android TV dan Google TV. Tanpa iklan, tanpa langgana
 - Semua Aplikasi: filter kategori, urutkan, aplikasi tersembunyi.
 - Menu tekan lama (atau tombol Menu): buka, favorit, geser urutan, sembunyikan, ubah kategori, info aplikasi.
 - Pengaturan: tema gelap/terang, wallpaper, ukuran ikon, jumlah per baris, kepekatan kartu, animasi, baris beranda, launcher utama.
+
+## NEXUS TV Remote (HP, Android 8+)
+
+Sambung lewat alamat IP ke debugging jaringan (ADB) TV, lalu setujui dialog di TV.
+Ada: tombol arah dan OK, touchpad, Back, Home, Menu, Play/Pause, volume, mute, daya, kirim teks, buka URL,
+beberapa TV tersimpan, status online/offline, sambung ulang otomatis, daftar aplikasi TV (nama paket),
+input suara lewat layanan suara HP, dan kirim clipboard dengan konfirmasi.
+
+- TV harus membuka port debugging jaringan (biasanya 5555). Wireless debugging dengan kode pairing (Android 11+) belum didukung.
+- Sambungan ADB model ini **tidak terenkripsi**. Pakai hanya di Wi-Fi rumah yang dipercaya, dan matikan debugging setelah selesai.
+- Tiap tombol bisa terasa lambat di TV berspesifikasi rendah.
+- Kirim teks hanya untuk huruf, angka, dan simbol ASCII.
+- QR pairing dan PIN pairing belum ada. Daftar aplikasi menampilkan nama paket, bukan nama dan ikon.
+- Memakai [dadb](https://github.com/mobile-dev-inc/dadb) (Apache 2.0).
 
 ## Belum ada dari daftar permintaan launcher
 

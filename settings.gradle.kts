@@ -18,6 +18,9 @@ rootProject.name = "nexus-tv"
 
 include(
     ":shared:models",
+    ":shared:networking",
+    ":mobile-remote:app",
+    ":mobile-remote:remote",
     ":tv-launcher:app",
     ":tv-launcher:apps",
     ":tv-launcher:ui",
