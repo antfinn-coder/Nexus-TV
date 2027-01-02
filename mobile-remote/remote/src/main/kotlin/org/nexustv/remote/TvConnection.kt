@@ -18,7 +18,7 @@ class TvConnection(private val keyDir: File) {
     suspend fun connect(address: TvAddress): String = mutex.withLock {
         withContext(Dispatchers.IO) {
             closeCurrent()
-            val client = Dadb.create(address.host, address.port, keyPair(), CONNECT_TIMEOUT, READ_TIMEOUT)
+            val client = newClient(address, READ_TIMEOUT)
             try {
                 val model = client.shell("getprop ro.product.model").output.trim()
                 dadb = client
@@ -47,6 +47,10 @@ class TvConnection(private val keyDir: File) {
         runCatching { dadb?.close() }
         dadb = null
     }
+
+    /** Sambungan terpisah dengan identitas yang sama, misalnya untuk kirim file. Pemanggil yang menutupnya. */
+    fun newClient(address: TvAddress, readTimeout: Int): Dadb =
+        Dadb.create(address.host, address.port, keyPair(), CONNECT_TIMEOUT, readTimeout)
 
     /** Kunci identitas HP, dibuat sekali dan disimpan di penyimpanan privat aplikasi. */
     private fun keyPair(): AdbKeyPair {

@@ -21,6 +21,7 @@ include(
     ":shared:networking",
     ":mobile-remote:app",
     ":mobile-remote:discovery",
+    ":mobile-remote:installer",
     ":mobile-remote:remote",
     ":tv-launcher:app",
     ":tv-launcher:apps",

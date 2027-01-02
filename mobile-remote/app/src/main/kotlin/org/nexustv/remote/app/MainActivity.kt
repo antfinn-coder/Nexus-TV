@@ -59,6 +59,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 import org.nexustv.discovery.ScanViewModel
+import org.nexustv.installer.InstallViewModel
 import org.nexustv.networking.RemoteKey
 import org.nexustv.remote.RemoteState
 import org.nexustv.remote.RemoteViewModel
@@ -73,6 +74,7 @@ private val Colors = darkColorScheme(
 class MainActivity : ComponentActivity() {
     private val viewModel: RemoteViewModel by viewModels()
     private val scanner: ScanViewModel by viewModels()
+    private val installer: InstallViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -181,6 +183,8 @@ class MainActivity : ComponentActivity() {
         state.apps.forEach { app ->
             TextButton(onClick = { viewModel.openApp(app) }, modifier = Modifier.fillMaxWidth()) { Text(app.packageName) }
         }
+
+        state.connected?.let { Installer(installer, it.address, it.name) }
     }
 
     /** Suara diubah menjadi teks oleh layanan suara HP; hasilnya diperiksa dulu sebelum dikirim. */

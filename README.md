@@ -2,7 +2,7 @@
 
 Launcher open-source untuk Android TV dan Google TV. Tanpa iklan, tanpa langganan, tanpa pelacakan.
 
-> **Status: Phase 1 (TV Launcher) dan bagian pertama Phase 2 (remote HP).** Belum diuji di perangkat. Network scanner (Phase 3) sudah ditulis; pemasang APK belum ada.
+> **Status: Phase 1 (TV Launcher) dan bagian pertama Phase 2 (remote HP).** Belum diuji di perangkat. Network scanner (Phase 3) sudah ditulis; pemasang APK (Phase 4) sudah ditulis dan belum diuji.
 
 ## Yang sudah ada di kode Phase 1
 
@@ -31,6 +31,17 @@ Mendeteksi perangkat yang mengumumkan diri lewat mDNS (NSD) dan SSDP/UPnP, denga
 sambung. Tidak menyapu seluruh alamat atau port, sehingga perangkat yang diam tidak muncul; pakai IP manual.
 MAC address tidak ditampilkan karena Android tidak mengizinkan aplikasi membacanya.
 Deteksi khusus TV yang menjalankan NEXUS TV belum ada.
+
+## Pasang APK dari HP
+
+Pilih APK, lihat nama paket, versi, ukuran, dan SHA-256, lalu:
+
+- **Pasang sekarang**: kecocokan (versi Android dan prosesor) diperiksa, lalu diminta persetujuan di HP.
+  Lewat ADB, TV tidak menampilkan dialog lagi.
+- **Kirim saja**: APK disalin ke folder Download TV; buka dengan file manager di TV, installer Android
+  meminta persetujuan di layar TV.
+
+File gabungan (.apks, .xapk) belum didukung.
 
 ## Belum ada dari daftar permintaan launcher
 
