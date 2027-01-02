@@ -17,7 +17,7 @@ import org.nexustv.models.AppOrganizer
 import org.nexustv.models.LauncherPrefs
 import org.nexustv.settings.PrefsRepository
 
-enum class Screen { HOME, APPS, SETTINGS }
+enum class Screen { HOME, APPS, SETTINGS, DASHBOARD }
 
 data class LauncherState(
     val loading: Boolean = true,

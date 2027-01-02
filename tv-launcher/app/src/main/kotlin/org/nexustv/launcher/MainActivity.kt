@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.nexustv.dashboard.DashboardScreen
 import org.nexustv.launcher.home.AppsScreen
 import org.nexustv.launcher.home.HomeScreen
 import org.nexustv.launcher.home.LauncherViewModel
@@ -40,6 +41,12 @@ class MainActivity : ComponentActivity() {
                             Screen.HOME -> HomeScreen(state, viewModel)
                             Screen.APPS -> AppsScreen(state, viewModel)
                             Screen.SETTINGS -> SettingsScreen(prefs, versionName, viewModel::update)
+                            Screen.DASHBOARD -> DashboardScreen(
+                                apps = state.apps.filterNot { it.packageName in prefs.hidden },
+                                overrides = prefs.categoryOverrides,
+                                onOpen = { viewModel.launch(it) },
+                                onBack = { viewModel.show(Screen.HOME) },
+                            )
                         }
                     }
                     BackHandler {

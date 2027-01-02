@@ -60,4 +60,6 @@
     <string name="is_default">NEXUS TV sudah menjadi launcher utama.</string>
     <string name="privacy_note">Tanpa iklan dan tanpa pelacakan. Versi ini tidak meminta izin internet; daftar aplikasi dan pengaturan hanya disimpan di TV.</string>
     <string name="about_note">NEXUS TV %1$s · Lisensi MIT\nMemakai AndroidX, Jetpack Compose, dan Kotlin (Apache License 2.0).</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="header_settings">Pengaturan</string>
 </resources>

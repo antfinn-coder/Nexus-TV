@@ -53,6 +53,7 @@ dependencies {
     implementation(project(":mobile-remote:remote"))
     implementation(project(":mobile-remote:discovery"))
     implementation(project(":mobile-remote:installer"))
+    implementation(project(":mobile-remote:transfer"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

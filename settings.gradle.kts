@@ -22,6 +22,8 @@ include(
     ":mobile-remote:app",
     ":mobile-remote:discovery",
     ":mobile-remote:installer",
+    ":mobile-remote:transfer",
+    ":tv-launcher:dashboard",
     ":mobile-remote:remote",
     ":tv-launcher:app",
     ":tv-launcher:apps",

@@ -43,12 +43,18 @@ Pilih APK, lihat nama paket, versi, ukuran, dan SHA-256, lalu:
 
 File gabungan (.apks, .xapk) belum didukung.
 
+## File TV dan Dashboard (Phase 5)
+
+- HP: jelajahi /sdcard TV, kirim file, simpan ke HP, hapus file (dengan konfirmasi), info penyimpanan.
+- TV: Dashboard (jaringan, internet, IP, penyimpanan, RAM, perangkat) dan pintasan aplikasi media.
+- Nama Wi-Fi tidak ditampilkan (butuh izin lokasi). Baterai remote dan cuaca belum ada.
+- Penemuan media DLNA ada di network scanner HP; memutar dan subtitle dilakukan aplikasi pemutar.
+
 ## Belum ada dari daftar permintaan launcher
 
 - Informasi cuaca (butuh izin internet dan sumber data).
 - Shortcut aplikasi (pintasan ke bagian tertentu di dalam aplikasi).
 - Animasi transisi antar layar (yang ada: animasi fokus dan wallpaper).
-- Dashboard jaringan, penyimpanan, dan RAM (dijadwalkan di Phase 5).
 
 ## Batasan yang perlu diketahui
 

@@ -77,7 +77,8 @@ fun HomeScreen(state: LauncherState, viewModel: LauncherViewModel) {
                 Clock()
                 Spacer(Modifier.weight(1f))
                 Button(onClick = { viewModel.show(Screen.APPS) }) { Text(stringResource(R.string.all_apps)) }
-                Button(onClick = { viewModel.show(Screen.SETTINGS) }) { Text(stringResource(R.string.nexus_settings)) }
+                Button(onClick = { viewModel.show(Screen.DASHBOARD) }) { Text(stringResource(R.string.dashboard)) }
+                Button(onClick = { viewModel.show(Screen.SETTINGS) }) { Text(stringResource(R.string.header_settings)) }
                 Button(onClick = {
                     if (!viewModel.openSystemSettings()) Toast.makeText(context, failed, Toast.LENGTH_SHORT).show()
                 }) { Text(stringResource(R.string.tv_settings)) }

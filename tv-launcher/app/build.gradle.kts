@@ -51,6 +51,7 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":tv-launcher:launcher"))
+    implementation(project(":tv-launcher:dashboard"))
     implementation(project(":tv-launcher:settings"))
     implementation(project(":tv-launcher:ui"))
     implementation(libs.activity.compose)

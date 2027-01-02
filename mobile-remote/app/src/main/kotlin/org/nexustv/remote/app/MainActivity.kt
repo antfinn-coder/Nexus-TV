@@ -63,6 +63,7 @@ import org.nexustv.installer.InstallViewModel
 import org.nexustv.networking.RemoteKey
 import org.nexustv.remote.RemoteState
 import org.nexustv.remote.RemoteViewModel
+import org.nexustv.transfer.FilesViewModel
 
 private val Colors = darkColorScheme(
     primary = Color(0xFF7CC4FF),
@@ -75,6 +76,7 @@ class MainActivity : ComponentActivity() {
     private val viewModel: RemoteViewModel by viewModels()
     private val scanner: ScanViewModel by viewModels()
     private val installer: InstallViewModel by viewModels()
+    private val files: FilesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,7 +94,16 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Text("NEXUS TV Remote", style = MaterialTheme.typography.headlineSmall)
                         state.message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
-                        if (state.connected == null) Devices(state) else Remote(state)
+                        var showFiles by rememberSaveable { mutableStateOf(false) }
+                        val tv = state.connected
+                        if (tv == null) {
+                            Devices(state)
+                        } else if (showFiles) {
+                            Files(files, tv.address) { showFiles = false }
+                        } else {
+                            TextButton(onClick = { showFiles = true }) { Text("File di TV") }
+                            Remote(state)
+                        }
                     }
                 }
                 BackHandler(enabled = state.connected != null) { viewModel.disconnect() }
