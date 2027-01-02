@@ -3,6 +3,10 @@
 
     <!-- Dipakai hanya untuk menyambung ke TV di jaringan lokal. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Untuk scan: membaca IP HP dan menerima balasan multicast. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <application
         android:allowBackup="false"

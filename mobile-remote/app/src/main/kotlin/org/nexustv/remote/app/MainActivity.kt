@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlin.math.abs
 import kotlinx.coroutines.delay
+import org.nexustv.discovery.ScanViewModel
 import org.nexustv.networking.RemoteKey
 import org.nexustv.remote.RemoteState
 import org.nexustv.remote.RemoteViewModel
@@ -71,6 +72,7 @@ private val Colors = darkColorScheme(
 
 class MainActivity : ComponentActivity() {
     private val viewModel: RemoteViewModel by viewModels()
+    private val scanner: ScanViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,6 +101,14 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun Devices(state: RemoteState) {
         var input by rememberSaveable { mutableStateOf("") }
+        val scan by scanner.state.collectAsStateWithLifecycle()
+        Scanner(
+            state = scan,
+            connecting = state.connecting,
+            onScan = scanner::scan,
+            onPing = scanner::ping,
+            onConnect = { viewModel.connect(it.connectAddress) },
+        )
         OutlinedTextField(
             value = input,
             onValueChange = { input = it },

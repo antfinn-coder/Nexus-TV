@@ -20,6 +20,7 @@ include(
     ":shared:models",
     ":shared:networking",
     ":mobile-remote:app",
+    ":mobile-remote:discovery",
     ":mobile-remote:remote",
     ":tv-launcher:app",
     ":tv-launcher:apps",
